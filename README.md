@@ -1,8 +1,10 @@
-# NukeTorch Glimmer Edition 1.0
+# NukeTorch - Run Muse Glimmer 1.5 30B (4-bit) at 177.3 tok/s on Apple Silicon
 
 **Meta's Muse Glimmer 1.5 30B on your Mac, at 128 to 275 tokens a second on an M5 Max. 40 coding tasks, 177.3 on average.**
 
-NukeTorch Glimmer Edition is a local server for Muse Glimmer 1.5 30B on Apple silicon. It uses Meta's own 4-bit weights as they are, speaks the OpenAI and the Anthropic API, and works with coding agents.
+NukeTorch Glimmer Edition 1.0 is a local server for Muse Glimmer 1.5 30B on Apple silicon. It uses Meta's own 4-bit weights as they are, speaks the OpenAI and the Anthropic API, and works with coding agents.
+
+**Our own engine.** We use only Meta's weights. Everything that runs them is written by NukeTorch in C++ and Metal, with a new architecture made for Apple silicon.
 
 ## Speed
 
