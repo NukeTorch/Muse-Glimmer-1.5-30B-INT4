@@ -2,7 +2,7 @@
 
 **Meta's Muse Glimmer 1.5 30B on your Mac, at 128 to 275 tokens a second on an M5 Max. 40 coding tasks, 177.3 on average.**
 
-NukeTorch Glimmer Edition 1.0 is a local server for Muse Glimmer 1.5 30B on Apple silicon. It uses Meta's own 4-bit weights as they are, speaks the OpenAI and the Anthropic API, and works with coding agents.
+NukeTorch Glimmer Edition 1.1 is a local server for Muse Glimmer 1.5 30B on Apple silicon. It uses Meta's own 4-bit weights as they are, speaks the OpenAI and the Anthropic API, and works with coding agents.
 
 **Our own engine.** We use only Meta's weights. Everything that runs them is written by NukeTorch in C++ and Metal, with a new architecture made for Apple silicon.
 
@@ -10,7 +10,7 @@ NukeTorch Glimmer Edition 1.0 is a local server for Muse Glimmer 1.5 30B on Appl
 
 ![speed chart](speed.png)
 
-| Average tokens a second | NukeTorch<br>Glimmer Edition 1.0 | Splash<br>1.9.1 | oMLX<br>0.8.8 | Meta's muse-inference<br>0.1.0rc7 |
+| Average tokens a second | NukeTorch<br>Glimmer Edition 1.1 | Splash<br>1.9.1 | oMLX<br>0.8.8 | Meta's muse-inference<br>0.1.0rc7 |
 |---|---:|---:|---:|---:|
 | Short coding tasks | **160.8** | 133.4 | 97.7 | 84.1 |
 | Fixing code | **185.4** | 156.5 | 107.0 | 76.1 |
@@ -19,6 +19,18 @@ NukeTorch Glimmer Edition 1.0 is a local server for Muse Glimmer 1.5 30B on Appl
 | **Average of all 40 tasks** | **177.3** | 144.6 | 99.2 | 78.9 |
 
 Every engine solved every task. M5 Max (40-core GPU, 64 GB), one user, thinking on, temperature 1.0, from the first token to the last. 40 tasks; NukeTorch, Splash and oMLX ran them twice, muse-inference once. oMLX ran its own oQ4e weights.
+
+**On an M4 Max**
+
+| Average tokens a second | NukeTorch<br>Glimmer Edition 1.1 | Splash<br>1.9.1 | oMLX<br>0.8.8 |
+|---|---:|---:|---:|
+| Short coding tasks | **88.1** | 70.4 | 46.8 |
+| Fixing code | **93.6** | 86.2 | 53.6 |
+| Agent work with tools | **101.4** | 91.8 | 48.6 |
+| Long programs | **85.7** | 77.0 | 47.0 |
+| **Average of all 40 tasks** | **92.2** | 81.4 | 49.0 |
+
+M4 Max (40-core GPU, 128 GB), the same tasks and settings.
 
 **[Full benchmark report](benchmark/glimmer15_30b_M5.pdf)** and **[the 40 prompts](benchmark/standard_bench_40_prompts.md)**
 
