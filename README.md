@@ -1,56 +1,60 @@
-# NukeTorch - Run Muse Glimmer 1.5 30B (4-bit) at 177.3 tok/s on Apple Silicon
+# NukeTorch - Run Muse Glimmer 1.5 30B (4-bit) at 188.0 tok/s on Apple Silicon
 
-**Meta's Muse Glimmer 1.5 30B on your Mac, at 128 to 275 tokens a second on an M5 Max. 40 coding tasks, 177.3 on average.**
+**Meta's Muse Glimmer 1.5 30B on your Mac, at 135 to 264 tokens a second on an M5 Max. 40 coding tasks, 188.0 on average.**
 
-NukeTorch Glimmer Edition 1.1 is a local server for Muse Glimmer 1.5 30B on Apple silicon. It uses Meta's own 4-bit weights as they are, speaks the OpenAI and the Anthropic API, and works with coding agents.
+NukeTorch Glimmer Edition 2.0 is a local server for Muse Glimmer 1.5 30B on Apple silicon. It speaks the OpenAI and the Anthropic API, and works with coding agents.
 
-**Our own engine.** We use only Meta's weights. Everything that runs them is written by NukeTorch in C++ and Metal, with a new architecture made for Apple silicon.
+**Our own engine, our own 4-bit weights.** NukeTorch Glimmer runs on an engine written by NukeTorch in C++ and Metal, with a new architecture designed for Apple silicon. Its 4-bit weights are converted by NukeTorch from Meta's original 16-bit model. One download works on every supported Mac.
+
+**Runs on** Apple M4 and M5 Macs. 32 GB of memory minimum, 48 GB recommended. M2 and M3 are not tested.
 
 ## Speed
 
 ![speed chart](speed.png)
 
-| Average tokens a second | NukeTorch<br>Glimmer Edition 1.1 | Splash<br>1.9.1 | oMLX<br>0.8.8 | Meta's muse-inference<br>0.1.0rc7 |
+| Average tokens a second | NukeTorch<br>Glimmer Edition 2.0 | Splash<br>1.9.1 | oMLX<br>0.8.9 | Meta's muse-inference<br>0.1.0rc7 |
 |---|---:|---:|---:|---:|
-| Short coding tasks | **160.8** | 133.4 | 97.7 | 84.1 |
-| Fixing code | **185.4** | 156.5 | 107.0 | 76.1 |
-| Agent work with tools | **204.0** | 157.2 | 102.1 | 91.1 |
-| Long programs | **159.0** | 131.2 | 90.1 | 64.4 |
-| **Average of all 40 tasks** | **177.3** | 144.6 | 99.2 | 78.9 |
+| Short coding tasks | **171.1** | 133.5 | 108.4 | 85.2 |
+| Fixing code | **201.6** | 153.7 | 123.6 | 72.7 |
+| Agent work with tools | **215.7** | 163.8 | 99.6 | 83.4 |
+| Long programs | **163.7** | 132.1 | 101.3 | 63.9 |
+| **Average of all 40 tasks** | **188.0** | 145.8 | 108.2 | 76.3 |
+| Right answers | 120 of 120 | 120 of 120 | 117 of 120 | 119 of 120 |
 
-Every engine solved every task. M5 Max (40-core GPU, 64 GB), one user, thinking on, temperature 1.0, from the first token to the last. 40 tasks; NukeTorch, Splash and oMLX ran them twice, muse-inference once. oMLX ran its own oQ4e weights.
+M5 Max (40-core GPU, 64 GB), one user, thinking on, temperature 1.0, from the first token to the last. Every engine ran the 40 tasks three times. oMLX ran its own oQ4e weights.
 
 **On an M4 Max**
 
-| Average tokens a second | NukeTorch<br>Glimmer Edition 1.1 | Splash<br>1.9.1 | oMLX<br>0.8.8 |
-|---|---:|---:|---:|
-| Short coding tasks | **88.1** | 70.4 | 46.8 |
-| Fixing code | **93.6** | 86.2 | 53.6 |
-| Agent work with tools | **101.4** | 91.8 | 48.6 |
-| Long programs | **85.7** | 77.0 | 47.0 |
-| **Average of all 40 tasks** | **92.2** | 81.4 | 49.0 |
+| Average tokens a second | NukeTorch<br>Glimmer Edition 2.0 | Splash<br>1.9.1 | oMLX<br>0.8.9 | Meta's muse-inference<br>0.1.0rc7 |
+|---|---:|---:|---:|---:|
+| Short coding tasks | **92.0** | 70.4 | 66.5 | 65.5 |
+| Fixing code | **98.8** | 86.2 | 78.8 | 57.8 |
+| Agent work with tools | **102.5** | 91.8 | 77.1 | 64.4 |
+| Long programs | **87.6** | 77.0 | 67.4 | 48.7 |
+| **Average of all 40 tasks** | **95.2** | 81.3 | 72.4 | 59.1 |
+| Right answers | 79 of 80 | 40 of 40 | 40 of 40 | 40 of 40 |
 
-M4 Max (40-core GPU, 128 GB), the same tasks and settings.
+M4 Max (40-core GPU, 128 GB), the same tasks and settings. NukeTorch ran them twice, the other engines once.
 
-**[Full benchmark report](benchmark/glimmer15_30b_M5.pdf)** and **[the 40 prompts](benchmark/standard_bench_40_prompts.md)**
+**For the details, read the [full benchmark report](benchmark/glimmer15_30b_M5.pdf):** every task, both Macs and the test conditions. The 40 prompts we used are in a separate file: **[standard_bench_40_prompts.md](benchmark/standard_bench_40_prompts.md)**.
 
 ## Start in three steps
 
-**1. Get the model** (Meta's files, two folders side by side):
+**1. Get the weights** (two folders side by side). **NukeTorch Glimmer Edition 2.0 must be used with these weights**, on every Mac.
 ```
 brew install hf
-hf download meta-models/Muse-Glimmer-1.5-30B-INT4 --local-dir Muse-Glimmer-1.5-30B-INT4
-hf download meta-models/Muse-Glimmer-1.5-30B-INT4-assistant --local-dir Muse-Glimmer-1.5-30B-INT4-assistant
+hf download NukeTorch/Muse-Glimmer-1.5-30B-4bit --local-dir Muse-Glimmer-1.5-30B-4bit
+hf download NukeTorch/Muse-Glimmer-1.5-30B-4bit-DFlash2 --local-dir Muse-Glimmer-1.5-30B-4bit-DFlash2
 ```
 
 **2. Get NukeTorch Glimmer Edition:**
 ```
-curl -L https://github.com/NukeTorch/Muse-Glimmer-1.5-30B-INT4/releases/latest/download/NukeTorch-Glimmer-1.5-30B.tar.gz | tar xz
+curl -L https://github.com/NukeTorch/Muse-Glimmer-1.5-30B-4bit/releases/latest/download/NukeTorch-Glimmer-1.5-30B.tar.gz | tar xz
 ```
 
 **3. Run it:**
 ```
-zsh NukeTorch-Glimmer-1.5-30B/run.zsh Muse-Glimmer-1.5-30B-INT4
+zsh NukeTorch-Glimmer-1.5-30B/run.zsh Muse-Glimmer-1.5-30B-4bit
 ```
 When it prints `READY`, open http://127.0.0.1:8080 for the chat page, or call the API:
 ```
@@ -104,7 +108,7 @@ ANTHROPIC_BASE_URL=http://127.0.0.1:8080 ANTHROPIC_AUTH_TOKEN=local ANTHROPIC_MO
 
 ## Settings
 
-Put options after the model folder: `zsh NukeTorch-Glimmer-1.5-30B/run.zsh Muse-Glimmer-1.5-30B-INT4 --max-context 100000`
+Put options after the model folder: `zsh NukeTorch-Glimmer-1.5-30B/run.zsh Muse-Glimmer-1.5-30B-4bit --max-context 100000`
 
 | Option | What it does |
 |---|---|
@@ -116,9 +120,9 @@ Put options after the model folder: `zsh NukeTorch-Glimmer-1.5-30B/run.zsh Muse-
 `NukeTorch-Glimmer-1.5-30B/bin/nuketorch-server --help` lists them all. Ctrl-C stops the server.
 
 ## What you need
-- A Mac with Apple silicon and macOS 27.2 or later. Tested on M5 Max and M4 Max.
-- 36 GB of memory at least, for short conversations; 48 GB or more recommended
-- About 18 GB of disk for the model
+- An Apple M4 or M5 Mac with macOS 27.2 or later. M2 and M3 are not tested.
+- 32 GB of memory minimum, 48 GB recommended
+- About 16 GB of disk for the weights
 
 ## Questions and bugs
 
@@ -126,9 +130,9 @@ Open an issue on this page's GitHub repository.
 
 ## Licenses
 - **The engine:** the NukeTorch License, Glimmer Edition. Free for personal use, for schools and universities, and for organizations with less than US$10 million in revenue and fewer than 250 people. Others may
-  evaluate it for 30 days. See LICENSE.md for the terms.
+  evaluate it for 30 days. The terms are in the download (LICENSE.md).
 - **The server and the client library:** Apache License 2.0, source included.
-- **Muse Glimmer 1.5** and its draft model are Meta's, under the Apache License 2.0. They are not part of this download.
+- **The weights:** the NukeTorch License for the Muse Glimmer 1.5 30B 4bit Weights. Free for the same users, and only for use with NukeTorch Glimmer. The terms come with the weights (LICENSE.md). They are made from Meta's Muse Glimmer 1.5 30B and its draft model, which are under the Apache License 2.0 and Meta's Usage Policy.
 - **DFlash-2**, the method of the draft model, is by [Inco](https://inco.ai/blog/dflash2).
 
 Commercial license: contact@nuketorch.ai
